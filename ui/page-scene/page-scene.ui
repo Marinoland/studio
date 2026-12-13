@@ -38,7 +38,6 @@
                 "value": "",
                 "actions": {
                   "input": {
-                    "file": "ui/ui/studio.js",
                     "function": "studio.sceneEdited()"
                   }
                 }
@@ -50,7 +49,6 @@
                 "value": "",
                 "actions": {
                   "input": {
-                    "file": "ui/ui/studio.js",
                     "function": "studio.sceneEdited()"
                   }
                 }
@@ -62,7 +60,6 @@
                 "value": "",
                 "actions": {
                   "input": {
-                    "file": "ui/ui/studio.js",
                     "function": "studio.sceneEdited()"
                   }
                 }
@@ -74,7 +71,6 @@
                 "value": "",
                 "actions": {
                   "input": {
-                    "file": "ui/ui/studio.js",
                     "function": "studio.sceneEdited()"
                   }
                 }
@@ -86,7 +82,6 @@
                 "value": "",
                 "actions": {
                   "input": {
-                    "file": "ui/ui/studio.js",
                     "function": "studio.sceneEdited()"
                   }
                 }
@@ -98,7 +93,6 @@
                 "value": "",
                 "actions": {
                   "input": {
-                    "file": "ui/ui/studio.js",
                     "function": "studio.sceneEdited()"
                   }
                 }
@@ -110,7 +104,6 @@
                 "value": "",
                 "actions": {
                   "input": {
-                    "file": "ui/ui/studio.js",
                     "function": "studio.sceneEdited()"
                   }
                 }
@@ -131,7 +124,6 @@
                 "selectedIndex": 0,
                 "actions": {
                   "change": {
-                    "file": "ui/ui/studio.js",
                     "function": "studio.sceneObjectChosen()"
                   }
                 }
@@ -152,7 +144,6 @@
                     "clickedText": "Add object",
                     "actions": {
                       "click": {
-                        "file": "ui/ui/studio.js",
                         "function": "studio.sceneAddObject()"
                       }
                     }
@@ -165,7 +156,6 @@
                     "clickedText": "Remove object",
                     "actions": {
                       "click": {
-                        "file": "ui/ui/studio.js",
                         "function": "studio.sceneRemoveObject()"
                       }
                     }
@@ -179,7 +169,6 @@
                 "value": "",
                 "actions": {
                   "input": {
-                    "file": "ui/ui/studio.js",
                     "function": "studio.sceneEdited()"
                   }
                 }
@@ -191,7 +180,6 @@
                 "value": "",
                 "actions": {
                   "input": {
-                    "file": "ui/ui/studio.js",
                     "function": "studio.sceneEdited()"
                   }
                 }
@@ -203,7 +191,6 @@
                 "value": "",
                 "actions": {
                   "input": {
-                    "file": "ui/ui/studio.js",
                     "function": "studio.sceneEdited()"
                   }
                 }
@@ -215,7 +202,6 @@
                 "value": "",
                 "actions": {
                   "input": {
-                    "file": "ui/ui/studio.js",
                     "function": "studio.sceneEdited()"
                   }
                 }
@@ -227,7 +213,6 @@
                 "value": "",
                 "actions": {
                   "input": {
-                    "file": "ui/ui/studio.js",
                     "function": "studio.sceneEdited()"
                   }
                 }
@@ -239,7 +224,6 @@
                 "value": "",
                 "actions": {
                   "input": {
-                    "file": "ui/ui/studio.js",
                     "function": "studio.sceneEdited()"
                   }
                 }

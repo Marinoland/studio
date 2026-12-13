@@ -43,7 +43,6 @@
                 "clickedText": "Remove",
                 "actions": {
                   "click": {
-                    "file": "ui/ui/studio.js",
                     "function": "studio.removeAsset()"
                   }
                 }
@@ -56,7 +55,6 @@
                 "clickedText": "Embed",
                 "actions": {
                   "click": {
-                    "file": "ui/ui/studio.js",
                     "function": "studio.toggleResource()"
                   }
                 }
@@ -68,7 +66,6 @@
                 "clickedText": "Set icon",
                 "actions": {
                   "click": {
-                    "file": "ui/ui/studio.js",
                     "function": "studio.setIcon()"
                   }
                 }
@@ -80,7 +77,6 @@
                 "clickedText": "Set splash",
                 "actions": {
                   "click": {
-                    "file": "ui/ui/studio.js",
                     "function": "studio.setSplash()"
                   }
                 }

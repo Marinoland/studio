@@ -16,7 +16,7 @@ studioState.propValueIds = [
   "prop-padding", "prop-font", "prop-max-width", "prop-aspect",
   "prop-bg", "prop-fg", "prop-theme-bg", "prop-theme-fg",
   "prop-border-color", "prop-border-width", "prop-media", "prop-layout-media",
-  "prop-scene", "prop-action-file", "prop-action-fn", "prop-enter-file", "prop-enter-fn"
+  "prop-scene", "prop-action-fn", "prop-enter-fn"
 ];
 
 studioState.propCheckIds = [
@@ -32,8 +32,8 @@ studioState.propFieldIds = [
   "prop-aspect", "prop-center", "prop-bg-field", "prop-fg-field", "prop-theme-bg-field",
   "prop-theme-fg-field", "prop-border-style", "prop-border-color-field", "prop-border-width",
   "prop-media", "prop-layout", "prop-spread", "prop-align", "prop-layout-media", "prop-scene",
-  "prop-fullscreen", "prop-status", "prop-orientation", "prop-action-file", "prop-action-fn",
-  "prop-enter-file", "prop-enter-fn"
+  "prop-fullscreen", "prop-status", "prop-orientation", "prop-action-fn",
+  "prop-enter-fn"
 ];
 
 studioState.propFieldsFor = function(kind) {
@@ -48,7 +48,7 @@ studioState.propFieldsFor = function(kind) {
   var surface = [
     "prop-bg-field", "prop-border-style", "prop-border-color-field", "prop-border-width"
   ];
-  var action = ["prop-action-file", "prop-action-fn"];
+  var action = ["prop-action-fn"];
   var extra = [];
   if (kind === "window") {
     return [
@@ -70,7 +70,7 @@ studioState.propFieldsFor = function(kind) {
   else if (kind === "button") extra = ["prop-text", "prop-clicked", "prop-icon"].concat(action);
   else if (kind === "textField") {
     extra = ["prop-label", "prop-value", "prop-placeholder", "prop-autocomplete", "prop-password"].concat(action);
-    extra = extra.concat(["prop-enter-file", "prop-enter-fn"]);
+    extra = extra.concat(["prop-enter-fn"]);
   } else if (kind === "textArea") extra = ["prop-label", "prop-value", "prop-highlight", "prop-readonly", "prop-follow"].concat(action);
   else if (kind === "checkbox") extra = ["prop-label", "prop-checked"].concat(action);
   else if (kind === "slider") extra = ["prop-label", "prop-min", "prop-max", "prop-value"].concat(action);
@@ -235,12 +235,10 @@ studioState.fillControl = function(node) {
   eventName = studioState.primaryEvent(node);
   if (eventName && node.actions && node.actions[eventName]) {
     action = node.actions[eventName];
-    if (typeof action.file === "string") dom.setValue("prop-action-file", action.file);
     if (typeof action["function"] === "string") dom.setValue("prop-action-fn", action["function"]);
   }
   if (node.type === "textField" && node.actions && node.actions.enter) {
     action = node.actions.enter;
-    if (typeof action.file === "string") dom.setValue("prop-enter-file", action.file);
     if (typeof action["function"] === "string") dom.setValue("prop-enter-fn", action["function"]);
   }
   studioState.paintColorSwatches();
@@ -454,15 +452,14 @@ studioState.actionFileOk = function(file) {
   return !!file && studioState.ends(file, ".js") && file.indexOf("..") === -1 && file.charAt(0) !== "/";
 };
 
-studioState.readActionPair = function(fileId, fnId, report) {
-  var file = studioState.trim(dom.getValue(fileId));
+studioState.readActionFunction = function(fnId, report) {
   var fn = studioState.trim(dom.getValue(fnId));
-  if (!file && !fn) return { ok: true, empty: true };
-  if (!studioState.actionFileOk(file) || !fn) {
-    if (report) studioState.message("Action file must be a relative .js path, and the function is required.");
+  if (!fn) return { ok: true, empty: true };
+  if (!fn) {
+    if (report) studioState.message("The action function is required.");
     return { ok: false };
   }
-  return { ok: true, file: file, fn: fn };
+  return { ok: true, fn: fn };
 };
 
 studioState.splitOptions = function(text) {
@@ -544,7 +541,6 @@ studioState.writeAction = function(node, eventName, reading) {
       action = {};
       node.actions[eventName] = action;
     }
-    action.file = reading.file;
     action["function"] = reading.fn;
   }
   if (node.actions && !studioState.keysOf(node.actions).length) delete node.actions;
@@ -649,11 +645,11 @@ studioState.applyCommon = function(node, report) {
     }
   }
   if (studioState.primaryEvent(node)) {
-    primary = studioState.readActionPair("prop-action-file", "prop-action-fn", report);
+    primary = studioState.readActionFunction("prop-action-fn", report);
     if (!primary.ok) return false;
   }
   if (type === "textField") {
-    enter = studioState.readActionPair("prop-enter-file", "prop-enter-fn", report);
+    enter = studioState.readActionFunction("prop-enter-fn", report);
     if (!enter.ok) return false;
   }
   borderStyle = studioState.readChoice("prop-border-style", studioState.borderStyles, node.borderStyle);

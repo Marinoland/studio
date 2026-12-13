@@ -420,7 +420,6 @@ studioState.paintDesigner = function() {
   } else {
     studioState.fillProperties();
   }
-  if (studioState.paintDesignWire) studioState.paintDesignWire();
 };
 
 studioState.toggleAddList = function() {
@@ -524,7 +523,6 @@ studioState.outlineChanged = function() {
   studioState.selectedPath = studioState.outlinePaths[index].slice();
   studioState.fillProperties();
   dom.setText("form-path", studioState.describe(studioState.selectedPath));
-  if (studioState.paintDesignWire) studioState.paintDesignWire();
 };
 
 studio.outlineChanged = studioState.outlineChanged;

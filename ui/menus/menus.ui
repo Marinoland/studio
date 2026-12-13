@@ -8,7 +8,6 @@
             "text": "New Project",
             "message": "New Project",
             "action": {
-              "file": "ui/ui/studio.js",
               "function": "studio.showNewProject()"
             }
           },
@@ -16,7 +15,6 @@
             "text": "Open Project",
             "message": "Open Project",
             "action": {
-              "file": "ui/ui/studio.js",
               "function": "studio.openProjectDialog()"
             }
           },
@@ -24,7 +22,6 @@
             "text": "Save  Ctrl+S",
             "message": "Save",
             "action": {
-              "file": "ui/ui/studio.js",
               "function": "studio.save()"
             }
           },
@@ -32,7 +29,6 @@
             "text": "Import File",
             "message": "Import File",
             "action": {
-              "file": "ui/ui/studio.js",
               "function": "studio.importAddedFile()"
             }
           },
@@ -40,7 +36,6 @@
             "text": "Create File",
             "message": "Create File",
             "action": {
-              "file": "ui/ui/studio.js",
               "function": "studio.showCreateFile()"
             }
           },
@@ -48,7 +43,6 @@
             "text": "Studio Settings",
             "message": "Studio settings",
             "action": {
-              "file": "ui/ui/studio.js",
               "function": "studio.showStudioSettings()"
             }
           },
@@ -56,7 +50,6 @@
             "text": "Exit",
             "message": "Exit",
             "action": {
-              "file": "ui/ui/studio.js",
               "function": "studio.exit()"
             }
           }
@@ -69,7 +62,6 @@
             "text": "Undo  Ctrl+Z",
             "message": "Undo",
             "action": {
-              "file": "ui/ui/studio.js",
               "function": "studio.undo()"
             }
           },
@@ -77,7 +69,6 @@
             "text": "Redo  Ctrl+Y",
             "message": "Redo",
             "action": {
-              "file": "ui/ui/studio.js",
               "function": "studio.redo()"
             }
           }
@@ -90,7 +81,6 @@
             "text": "Build  Ctrl+B",
             "message": "Build",
             "action": {
-              "file": "ui/ui/studio.js",
               "function": "studio.buildProject()"
             }
           },
@@ -98,7 +88,6 @@
             "text": "Run  Ctrl+R",
             "message": "Run",
             "action": {
-              "file": "ui/ui/studio.js",
               "function": "studio.runProject()"
             }
           },
@@ -106,7 +95,6 @@
             "text": "Cancel",
             "message": "Cancel",
             "action": {
-              "file": "ui/ui/studio.js",
               "function": "studio.stopProject()"
             }
           },
@@ -118,7 +106,6 @@
                 "message": "Linux",
                 "group": "platform",
                 "action": {
-                  "file": "ui/ui/studio.js",
                   "function": "studio.selectPlatform('linux')"
                 }
               },
@@ -127,7 +114,6 @@
                 "message": "Windows",
                 "group": "platform",
                 "action": {
-                  "file": "ui/ui/studio.js",
                   "function": "studio.selectPlatform('windows')"
                 }
               },
@@ -136,7 +122,6 @@
                 "message": "Android",
                 "group": "platform",
                 "action": {
-                  "file": "ui/ui/studio.js",
                   "function": "studio.selectPlatform('android')"
                 }
               },
@@ -145,7 +130,6 @@
                 "message": "Web",
                 "group": "platform",
                 "action": {
-                  "file": "ui/ui/studio.js",
                   "function": "studio.selectPlatform('web')"
                 }
               }
@@ -160,7 +144,6 @@
             "text": "About",
             "message": "About Marino Studio",
             "action": {
-              "file": "ui/ui/studio.js",
               "function": "studio.showAbout()"
             }
           }

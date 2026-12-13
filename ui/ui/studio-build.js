@@ -1,3 +1,46 @@
+studio.previewUi = function() {
+  var path;
+  var host;
+  var label;
+  if (!studioState.needProject() || studioState.busy) return;
+  if (!api.workspace || !api.workspace.preview) {
+    studioState.refuseConsole("Preview is unavailable.");
+    return;
+  }
+  host = api.platform ? api.platform() : "";
+  if (!host) {
+    studioState.refuseConsole("Preview is unavailable.");
+    return;
+  }
+  if (studioState.page === "ui") path = studioState.uiPreviewPath;
+  else path = studioState.designFile || studioState.uiPath;
+  if (!path || !studioState.isUi(path)) {
+    studioState.message("Select an interface.");
+    return;
+  }
+  label = studioState.platformLabel(host) || host;
+  if (studioState.pullScript) studioState.pullScript();
+  studioState.busy = true;
+  studioState.whenWritesDone(function(failed) {
+    if (failed || !studioState.project) {
+      studioState.busy = false;
+      return;
+    }
+    studioState.beginConsole("Building a preview of " + path + " for " + label + ".");
+    dom.setStatus("Building a preview of " + path + " for " + label + ".");
+    api.workspace.preview(studioState.project, path, function(text) {
+      studioState.noteConsole(text);
+    }).then(function(result) {
+      studioState.busy = false;
+      studioState.finishConsole(result && result.output ? result.output : "");
+      dom.setStatus("Preview opened. It is removed when the window closes.");
+    }, function(error) {
+      studioState.busy = false;
+      studioState.consoleProblem(error);
+    });
+  });
+};
+
 studio.buildProject = function() {
   var target;
   var project;

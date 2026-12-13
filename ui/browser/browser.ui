@@ -39,7 +39,6 @@
                 "placeholder": "name",
                 "actions": {
                   "enter": {
-                    "file": "ui/ui/studio.js",
                     "function": "studio.createProject()"
                   }
                 }
@@ -52,7 +51,6 @@
                 "width": 72,
                 "actions": {
                   "click": {
-                    "file": "ui/ui/studio.js",
                     "function": "studio.createProject()"
                   }
                 }
@@ -86,7 +84,6 @@
                 "placeholder": "name",
                 "actions": {
                   "enter": {
-                    "file": "ui/ui/studio.js",
                     "function": "studio.createAddedFile()"
                   }
                 }
@@ -108,7 +105,6 @@
                     "width": 72,
                     "actions": {
                       "click": {
-                        "file": "ui/ui/studio.js",
                         "function": "studio.createAddedFile()"
                       }
                     }
@@ -128,7 +124,6 @@
             "selectedIndex": 0,
             "actions": {
               "change": {
-                "file": "ui/ui/studio.js",
                 "function": "studio.fileChanged()"
               }
             }
@@ -151,7 +146,6 @@
                 "width": 40,
                 "actions": {
                   "click": {
-                    "file": "ui/ui/studio.js",
                     "function": "studio.showProjectSettings()"
                   }
                 }
@@ -175,7 +169,6 @@
                 "checked": false,
                 "actions": {
                   "change": {
-                    "file": "ui/ui/studio.js",
                     "function": "studio.indentTabsEdited()"
                   }
                 }
@@ -187,7 +180,6 @@
                 "value": "2",
                 "actions": {
                   "input": {
-                    "file": "ui/ui/studio.js",
                     "function": "studio.indentSpacesEdited()"
                   }
                 }
@@ -209,8 +201,59 @@
                     "width": 72,
                     "actions": {
                       "click": {
-                        "file": "ui/ui/studio.js",
                         "function": "studio.hideStudioSettings()"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "open-project",
+            "type": "dialog",
+            "label": "Open project",
+            "children": [
+              {
+                "id": "open-project-list",
+                "type": "list",
+                "label": "Projects",
+                "height": 240,
+                "options": [
+                  "(none)"
+                ],
+                "selectedIndex": 0
+              },
+              {
+                "id": "open-project-actions",
+                "type": "group",
+                "layout": {
+                  "type": "horizontal",
+                  "spread": false,
+                  "align": "end"
+                },
+                "children": [
+                  {
+                    "id": "open-project-cancel",
+                    "type": "button",
+                    "text": "Cancel",
+                    "clickedText": "Cancel",
+                    "width": 88,
+                    "actions": {
+                      "click": {
+                        "function": "studio.cancelOpenProject()"
+                      }
+                    }
+                  },
+                  {
+                    "id": "open-project-ok",
+                    "type": "button",
+                    "text": "Open",
+                    "clickedText": "Open",
+                    "width": 88,
+                    "actions": {
+                      "click": {
+                        "function": "studio.confirmOpenProject()"
                       }
                     }
                   }

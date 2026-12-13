@@ -64,7 +64,7 @@ studioState.uiPreviewPath = "";
 
 studioState.previewDoc = null;
 
-studioState.viewMode = "outline";
+studioState.page = "design";
 
 studioState.indentTabs = false;
 

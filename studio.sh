@@ -13,7 +13,7 @@ framework_root() {
   candidates+=("$(cd -- "$script_dir/../.." && pwd)/marino-framework")
   candidates+=("$HOME/code/marino-framework")
   for candidate in "${candidates[@]}"; do
-    if [[ -f "$candidate/bin/marino_run" && -d "$candidate/platform" ]]; then
+    if [[ -f "$candidate/bin/marino" && -d "$candidate/platform" ]]; then
       (cd -- "$candidate" && pwd -P)
       return 0
     fi
@@ -70,4 +70,4 @@ else
 fi
 
 export MARINO_FRAMEWORK_HOME="$root_dir"
-exec "$root_dir/bin/marino_run" "$platform" "$script_dir"
+exec "$root_dir/bin/marino" run "$script_dir" "$platform"

@@ -173,7 +173,6 @@ studioState.uiPreviewLines = function(doc) {
 studioState.showUiDocument = function(doc) {
   studioState.previewDoc = doc;
   studioState.setChoices("ui-preview", studioState.uiPreviewLines(doc), 0);
-  if (studioState.paintPreviewWire) studioState.paintPreviewWire();
 };
 
 studioState.loadUiPreview = function(path) {
@@ -182,7 +181,6 @@ studioState.loadUiPreview = function(path) {
   token = studioState.uiSerial;
   studioState.uiPreviewPath = path;
   studioState.previewDoc = null;
-  if (studioState.paintPreviewWire) studioState.paintPreviewWire();
   dom.setText("ui-path", path);
   studioState.setChoices("ui-preview", ["(loading)"], 0);
   studioState.showPage("ui");

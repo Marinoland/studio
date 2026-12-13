@@ -37,7 +37,6 @@
                 "selectedIndex": 0,
                 "actions": {
                   "change": {
-                    "file": "ui/ui/studio.js",
                     "function": "studio.componentEdited()"
                   }
                 }
@@ -49,7 +48,6 @@
                 "value": "",
                 "actions": {
                   "input": {
-                    "file": "ui/ui/studio.js",
                     "function": "studio.componentEdited()"
                   }
                 }
@@ -61,7 +59,6 @@
                 "value": "",
                 "actions": {
                   "input": {
-                    "file": "ui/ui/studio.js",
                     "function": "studio.componentEdited()"
                   }
                 }
@@ -73,7 +70,6 @@
                 "value": "",
                 "actions": {
                   "input": {
-                    "file": "ui/ui/studio.js",
                     "function": "studio.componentEdited()"
                   }
                 }
@@ -85,7 +81,6 @@
                 "value": "",
                 "actions": {
                   "input": {
-                    "file": "ui/ui/studio.js",
                     "function": "studio.componentEdited()"
                   }
                 }
@@ -97,7 +92,6 @@
                 "value": "",
                 "actions": {
                   "input": {
-                    "file": "ui/ui/studio.js",
                     "function": "studio.componentEdited()"
                   }
                 }
@@ -109,7 +103,6 @@
                 "checked": false,
                 "actions": {
                   "change": {
-                    "file": "ui/ui/studio.js",
                     "function": "studio.componentEdited()"
                   }
                 }
@@ -121,7 +114,6 @@
                 "value": "",
                 "actions": {
                   "input": {
-                    "file": "ui/ui/studio.js",
                     "function": "studio.componentEdited()"
                   }
                 }
@@ -133,7 +125,6 @@
                 "value": "",
                 "actions": {
                   "input": {
-                    "file": "ui/ui/studio.js",
                     "function": "studio.componentEdited()"
                   }
                 }
@@ -145,7 +136,6 @@
                 "value": "",
                 "actions": {
                   "input": {
-                    "file": "ui/ui/studio.js",
                     "function": "studio.componentEdited()"
                   }
                 }

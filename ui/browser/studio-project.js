@@ -84,7 +84,6 @@ studioState.openProject = function(path) {
   dom.setText("ui-path", "No interface");
   studioState.previewDoc = null;
   studioState.setChoices("ui-preview", ["(none)"], 0);
-  if (studioState.paintPreviewWire) studioState.paintPreviewWire();
   studioState.quiet--;
   api.workspace.read(path, studioState.entryPath).then(function(text) {
     try {
@@ -213,7 +212,6 @@ studioState.launchRequest = function(done) {
 
 studioState.start = function() {
   studioState.loadStudioSettings();
-  if (studioState.applyViewMode) studioState.applyViewMode();
   studioState.hideAddList();
   studioState.hideScriptChoices();
   studioState.hideAddFile();
@@ -248,8 +246,67 @@ studio.save = function() {
   });
 };
 
+studioState.showChosenProject = function(path) {
+  studioState.shownPath = studioState.entryPath;
+  if (studioState.revealFile) studioState.revealFile(studioState.entryPath);
+  if (studioState.showFileTree) studioState.showFileTree(studioState.entryPath);
+  studioState.showPage("project");
+  if (studioState.paintProject) studioState.paintProject();
+  dom.setStatus("Opened " + path + ".");
+};
+
+studioState.showOpenProjectList = function() {
+  if (!api.workspace || !api.workspace.projects) {
+    studioState.message("Open is unavailable.");
+    return;
+  }
+  api.workspace.projects().then(function(names) {
+    var labels = [];
+    var index = 0;
+    var i;
+    studioState.openProjectPaths = names || [];
+    if (!studioState.openProjectPaths.length) {
+      studioState.message("Choose a project or create one.");
+      return;
+    }
+    for (i = 0; i < studioState.openProjectPaths.length; i++) {
+      labels.push(studioState.projectName(studioState.openProjectPaths[i]));
+      if (studioState.openProjectPaths[i] === studioState.project) index = i;
+    }
+    studioState.setChoices("open-project-list", labels, index);
+    dom.setVisible("open-project", true);
+  }, studioState.problem);
+};
+
+studio.cancelOpenProject = function() {
+  dom.setVisible("open-project", false);
+  dom.setStatus("Open canceled.");
+};
+
+studio.confirmOpenProject = function() {
+  var index;
+  var path;
+  if (studioState.busy) return;
+  index = dom.getSelectedIndex("open-project-list");
+  path = studioState.openProjectPaths && studioState.openProjectPaths[index];
+  dom.setVisible("open-project", false);
+  if (!path) {
+    studioState.message("Choose a project.");
+    return;
+  }
+  if (path === studioState.project) {
+    studioState.showChosenProject(path);
+    return;
+  }
+  studioState.refreshProjects(path);
+};
+
 studio.openProjectDialog = function() {
   if (studioState.busy) return;
+  if (api.platform && api.platform() === "web") {
+    studioState.showOpenProjectList();
+    return;
+  }
   if (!api.file || !api.file.open) {
     studioState.message("Open is unavailable.");
     return;
@@ -281,12 +338,7 @@ studio.openProjectDialog = function() {
       return;
     }
     if (directory === studioState.project) {
-      studioState.shownPath = studioState.entryPath;
-      if (studioState.revealFile) studioState.revealFile(studioState.entryPath);
-      if (studioState.showFileTree) studioState.showFileTree(studioState.entryPath);
-      studioState.showPage("project");
-      if (studioState.paintProject) studioState.paintProject();
-      dom.setStatus("Opened " + directory + ".");
+      studioState.showChosenProject(directory);
       return;
     }
     studioState.refreshProjects(directory);

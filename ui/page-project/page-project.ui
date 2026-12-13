@@ -38,7 +38,6 @@
                 "value": "",
                 "actions": {
                   "input": {
-                    "file": "ui/ui/studio.js",
                     "function": "studio.entryEdited()"
                   }
                 }
@@ -50,7 +49,6 @@
                 "value": "",
                 "actions": {
                   "input": {
-                    "file": "ui/ui/studio.js",
                     "function": "studio.entryEdited()"
                   }
                 }
@@ -62,7 +60,6 @@
                 "value": "",
                 "actions": {
                   "input": {
-                    "file": "ui/ui/studio.js",
                     "function": "studio.entryEdited()"
                   }
                 }
@@ -74,7 +71,6 @@
                 "value": "",
                 "actions": {
                   "input": {
-                    "file": "ui/ui/studio.js",
                     "function": "studio.entryEdited()"
                   }
                 }
@@ -86,7 +82,6 @@
                 "value": "",
                 "actions": {
                   "input": {
-                    "file": "ui/ui/studio.js",
                     "function": "studio.entryEdited()"
                   }
                 }
@@ -108,7 +103,6 @@
                 "checked": true,
                 "actions": {
                   "change": {
-                    "file": "ui/ui/studio.js",
                     "function": "studio.platformsEdited()"
                   }
                 }
@@ -120,7 +114,6 @@
                 "checked": true,
                 "actions": {
                   "change": {
-                    "file": "ui/ui/studio.js",
                     "function": "studio.platformsEdited()"
                   }
                 }
@@ -132,7 +125,6 @@
                 "checked": true,
                 "actions": {
                   "change": {
-                    "file": "ui/ui/studio.js",
                     "function": "studio.platformsEdited()"
                   }
                 }
@@ -144,7 +136,6 @@
                 "checked": true,
                 "actions": {
                   "change": {
-                    "file": "ui/ui/studio.js",
                     "function": "studio.platformsEdited()"
                   }
                 }
@@ -161,7 +152,6 @@
                 "checked": false,
                 "actions": {
                   "change": {
-                    "file": "ui/ui/studio.js",
                     "function": "studio.entryEdited()"
                   }
                 }
@@ -173,7 +163,6 @@
                 "checked": false,
                 "actions": {
                   "change": {
-                    "file": "ui/ui/studio.js",
                     "function": "studio.entryEdited()"
                   }
                 }
@@ -185,7 +174,6 @@
                 "checked": false,
                 "actions": {
                   "change": {
-                    "file": "ui/ui/studio.js",
                     "function": "studio.entryEdited()"
                   }
                 }
@@ -197,7 +185,6 @@
                 "checked": false,
                 "actions": {
                   "change": {
-                    "file": "ui/ui/studio.js",
                     "function": "studio.entryEdited()"
                   }
                 }
@@ -209,7 +196,6 @@
                 "checked": false,
                 "actions": {
                   "change": {
-                    "file": "ui/ui/studio.js",
                     "function": "studio.entryEdited()"
                   }
                 }
@@ -221,7 +207,6 @@
                 "checked": false,
                 "actions": {
                   "change": {
-                    "file": "ui/ui/studio.js",
                     "function": "studio.entryEdited()"
                   }
                 }
@@ -233,7 +218,6 @@
                 "checked": false,
                 "actions": {
                   "change": {
-                    "file": "ui/ui/studio.js",
                     "function": "studio.entryEdited()"
                   }
                 }
@@ -245,7 +229,6 @@
                 "checked": false,
                 "actions": {
                   "change": {
-                    "file": "ui/ui/studio.js",
                     "function": "studio.entryEdited()"
                   }
                 }
@@ -257,7 +240,6 @@
                 "checked": false,
                 "actions": {
                   "change": {
-                    "file": "ui/ui/studio.js",
                     "function": "studio.entryEdited()"
                   }
                 }
@@ -275,7 +257,6 @@
                 "selectedIndex": 0,
                 "actions": {
                   "change": {
-                    "file": "ui/ui/studio.js",
                     "function": "studio.buildPlatformEdited()"
                   }
                 }

@@ -24,7 +24,6 @@
             "highlight": "javascript",
             "actions": {
               "input": {
-                "file": "ui/ui/studio.js",
                 "function": "studio.scriptEdited()"
               }
             }

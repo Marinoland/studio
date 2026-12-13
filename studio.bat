@@ -7,8 +7,8 @@ set "LAUNCH=%STUDIO_DIR%\.launch-project"
 
 set "ROOT_DIR=%MARINO_FRAMEWORK_HOME%"
 if not defined ROOT_DIR set "ROOT_DIR=%STUDIO_DIR%\..\..\marino-framework"
-if not exist "%ROOT_DIR%\bin\marino_run.bat" set "ROOT_DIR=%USERPROFILE%\code\marino-framework"
-if not exist "%ROOT_DIR%\bin\marino_run.bat" (
+if not exist "%ROOT_DIR%\bin\marino.bat" set "ROOT_DIR=%USERPROFILE%\code\marino-framework"
+if not exist "%ROOT_DIR%\bin\marino.bat" (
     echo Set MARINO_FRAMEWORK_HOME to the Marino Framework directory. 1>&2
     exit /b 2
 )
@@ -38,7 +38,7 @@ if defined PROJECT_PATH (
 )
 
 set "MARINO_FRAMEWORK_HOME=%ROOT_DIR%"
-call "%ROOT_DIR%\bin\marino_run.bat" "%PLATFORM%" "%STUDIO_DIR%"
+call "%ROOT_DIR%\bin\marino.bat" run "%STUDIO_DIR%" "%PLATFORM%"
 exit /b %ERRORLEVEL%
 
 :invalid_usage

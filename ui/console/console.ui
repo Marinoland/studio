@@ -23,7 +23,6 @@
             "clickedText": "Show console",
             "actions": {
               "click": {
-                "file": "ui/ui/studio.js",
                 "function": "studio.toggleConsole()"
               }
             }

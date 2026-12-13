@@ -1,7 +1,4 @@
 {
-  "scripts": [
-    "studio-wire.js"
-  ],
   "ui": {
     "controls": {
       "page-ui": {
@@ -27,26 +24,13 @@
             },
             "children": [
               {
-                "id": "show-ui-outline",
+                "id": "show-ui-preview",
                 "type": "button",
-                "text": "Outline",
-                "clickedText": "Outline",
+                "text": "Preview",
+                "clickedText": "Preview",
                 "actions": {
                   "click": {
-                    "file": "ui/ui/studio.js",
-                    "function": "studio.showOutline()"
-                  }
-                }
-              },
-              {
-                "id": "show-ui-wire",
-                "type": "button",
-                "text": "Wireframe",
-                "clickedText": "Wireframe",
-                "actions": {
-                  "click": {
-                    "file": "ui/ui/studio.js",
-                    "function": "studio.showWireframe()"
+                    "function": "studio.previewUi()"
                   }
                 }
               }
@@ -55,17 +39,12 @@
           {
             "id": "ui-preview",
             "type": "list",
-            "label": "Preview",
+            "label": "Outline",
             "height": "100%",
             "options": [
               "(none)"
             ],
             "selectedIndex": 0
-          },
-          {
-            "id": "ui-wire",
-            "type": "wireframe",
-            "height": "100%"
           }
         ]
       }

@@ -12,6 +12,12 @@
     "../menus/menus.ui"
   ],
   "scripts": [
+    "../browser/studio-state.js",
+    "../browser/studio-support.js",
+    "../browser/studio-platform.js",
+    "../browser/studio-files.js",
+    "../browser/studio-project.js",
+    "../browser/studio-history.js",
     "studio-build.js",
     "studio.js"
   ],

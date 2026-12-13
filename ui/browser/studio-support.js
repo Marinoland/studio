@@ -85,6 +85,7 @@ studioState.setChoices = function(id, labels, index) {
 };
 
 studioState.showPage = function(next) {
+  studioState.page = next;
   if (next !== "ui") studioState.uiSerial++;
   if (next !== "design") {
     studioState.hideAddList();
