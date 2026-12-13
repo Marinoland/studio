@@ -1,0 +1,44 @@
+{
+  "scripts": [
+    "studio-console.js"
+  ],
+  "ui": {
+    "controls": {
+      "console": {
+        "type": "group",
+        "backgroundColor": "#222830",
+        "borderStyle": "solid",
+        "borderColor": "#3e4856",
+        "borderWidth": 1,
+        "padding": 12,
+        "layout": {
+          "type": "vertical",
+          "spread": false
+        },
+        "children": [
+          {
+            "id": "console-toggle",
+            "type": "button",
+            "text": "Show console",
+            "clickedText": "Show console",
+            "actions": {
+              "click": {
+                "file": "ui/ui/studio.js",
+                "function": "studio.toggleConsole()"
+              }
+            }
+          },
+          {
+            "id": "console-log",
+            "type": "textArea",
+            "label": "Console",
+            "value": "",
+            "height": 140,
+            "readOnly": true,
+            "followEnd": true
+          }
+        ]
+      }
+    }
+  }
+}

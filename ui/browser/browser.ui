@@ -1,0 +1,225 @@
+{
+  "scripts": [
+    "studio-state.js",
+    "studio-support.js",
+    "studio-platform.js",
+    "studio-files.js",
+    "studio-project.js",
+    "studio-history.js"
+  ],
+  "ui": {
+    "controls": {
+      "browser": {
+        "type": "group",
+        "width": 300,
+        "height": "100%",
+        "backgroundColor": "#222830",
+        "borderStyle": "solid",
+        "borderColor": "#3e4856",
+        "borderWidth": 1,
+        "padding": 12,
+        "layout": {
+          "type": "vertical",
+          "spread": false
+        },
+        "children": [
+          {
+            "id": "new-project-row",
+            "type": "group",
+            "layout": {
+              "type": "horizontal",
+              "align": "end"
+            },
+            "children": [
+              {
+                "id": "new-name",
+                "type": "textField",
+                "label": "New project",
+                "value": "",
+                "placeholder": "name",
+                "actions": {
+                  "enter": {
+                    "file": "ui/ui/studio.js",
+                    "function": "studio.createProject()"
+                  }
+                }
+              },
+              {
+                "id": "new-project-ok",
+                "type": "button",
+                "text": "OK",
+                "clickedText": "OK",
+                "width": 72,
+                "actions": {
+                  "click": {
+                    "file": "ui/ui/studio.js",
+                    "function": "studio.createProject()"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "add-file-kinds",
+            "type": "list",
+            "label": "Type",
+            "height": 120,
+            "options": [
+              "JavaScript",
+              "UI"
+            ],
+            "selectedIndex": 0
+          },
+          {
+            "id": "add-file-actions",
+            "type": "group",
+            "layout": {
+              "type": "vertical",
+              "spread": false
+            },
+            "children": [
+              {
+                "id": "add-file-name",
+                "type": "textField",
+                "label": "Name",
+                "value": "",
+                "placeholder": "name",
+                "actions": {
+                  "enter": {
+                    "file": "ui/ui/studio.js",
+                    "function": "studio.createAddedFile()"
+                  }
+                }
+              },
+              {
+                "id": "add-file-ok-row",
+                "type": "group",
+                "layout": {
+                  "type": "horizontal",
+                  "spread": false,
+                  "align": "end"
+                },
+                "children": [
+                  {
+                    "id": "add-file-ok",
+                    "type": "button",
+                    "text": "OK",
+                    "clickedText": "OK",
+                    "width": 72,
+                    "actions": {
+                      "click": {
+                        "file": "ui/ui/studio.js",
+                        "function": "studio.createAddedFile()"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "files",
+            "type": "list",
+            "label": "Files",
+            "height": "100%",
+            "options": [
+              "(none)"
+            ],
+            "selectedIndex": 0,
+            "actions": {
+              "change": {
+                "file": "ui/ui/studio.js",
+                "function": "studio.fileChanged()"
+              }
+            }
+          },
+          {
+            "id": "project-settings-row",
+            "type": "group",
+            "layout": {
+              "type": "horizontal",
+              "spread": false,
+              "align": "start"
+            },
+            "children": [
+              {
+                "id": "project-settings-button",
+                "type": "button",
+                "icon": "settings",
+                "text": "Project settings",
+                "clickedText": "Project settings",
+                "width": 40,
+                "actions": {
+                  "click": {
+                    "file": "ui/ui/studio.js",
+                    "function": "studio.showProjectSettings()"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "studio-settings",
+            "type": "dialog",
+            "label": "Studio settings",
+            "children": [
+              {
+                "id": "indent-heading",
+                "type": "label",
+                "text": "Tab spacing"
+              },
+              {
+                "id": "indent-tabs",
+                "type": "checkbox",
+                "label": "Use tabs",
+                "checked": false,
+                "actions": {
+                  "change": {
+                    "file": "ui/ui/studio.js",
+                    "function": "studio.indentTabsEdited()"
+                  }
+                }
+              },
+              {
+                "id": "indent-spaces",
+                "type": "textField",
+                "label": "Spaces",
+                "value": "2",
+                "actions": {
+                  "input": {
+                    "file": "ui/ui/studio.js",
+                    "function": "studio.indentSpacesEdited()"
+                  }
+                }
+              },
+              {
+                "id": "studio-settings-actions",
+                "type": "group",
+                "layout": {
+                  "type": "horizontal",
+                  "spread": false,
+                  "align": "end"
+                },
+                "children": [
+                  {
+                    "id": "studio-settings-close",
+                    "type": "button",
+                    "text": "Close",
+                    "clickedText": "Close",
+                    "width": 72,
+                    "actions": {
+                      "click": {
+                        "file": "ui/ui/studio.js",
+                        "function": "studio.hideStudioSettings()"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

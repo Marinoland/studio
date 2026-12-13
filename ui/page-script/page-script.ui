@@ -1,0 +1,36 @@
+{
+  "ui": {
+    "controls": {
+      "page-script": {
+        "type": "group",
+        "height": "100%",
+        "padding": 12,
+        "layout": {
+          "type": "vertical",
+          "spread": false
+        },
+        "children": [
+          {
+            "id": "script-path",
+            "type": "label",
+            "text": "No script"
+          },
+          {
+            "id": "script-body",
+            "type": "textArea",
+            "label": "Script",
+            "value": "",
+            "height": "100%",
+            "highlight": "javascript",
+            "actions": {
+              "input": {
+                "file": "ui/ui/studio.js",
+                "function": "studio.scriptEdited()"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

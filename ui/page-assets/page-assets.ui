@@ -1,0 +1,94 @@
+{
+  "scripts": [
+    "studio-preview.js"
+  ],
+  "ui": {
+    "controls": {
+      "page-assets": {
+        "type": "group",
+        "padding": 12,
+        "layout": {
+          "type": "vertical",
+          "spread": false
+        },
+        "children": [
+          {
+            "id": "asset-preview",
+            "type": "image",
+            "width": "100%",
+            "height": 240,
+            "backgroundColor": "#1a1f27",
+            "borderStyle": "solid",
+            "borderColor": "#3e4856",
+            "borderWidth": 1
+          },
+          {
+            "id": "asset-info",
+            "type": "label",
+            "text": "No asset"
+          },
+          {
+            "id": "asset-actions",
+            "type": "group",
+            "layout": {
+              "type": "horizontal",
+              "spread": false
+            },
+            "children": [
+              {
+                "id": "remove-asset",
+                "type": "button",
+                "icon": "delete",
+                "text": "Remove",
+                "clickedText": "Remove",
+                "actions": {
+                  "click": {
+                    "file": "ui/ui/studio.js",
+                    "function": "studio.removeAsset()"
+                  }
+                }
+              },
+              {
+                "id": "toggle-resource",
+                "type": "button",
+                "icon": "embed",
+                "text": "Embed",
+                "clickedText": "Embed",
+                "actions": {
+                  "click": {
+                    "file": "ui/ui/studio.js",
+                    "function": "studio.toggleResource()"
+                  }
+                }
+              },
+              {
+                "id": "set-icon",
+                "type": "button",
+                "text": "Set icon",
+                "clickedText": "Set icon",
+                "actions": {
+                  "click": {
+                    "file": "ui/ui/studio.js",
+                    "function": "studio.setIcon()"
+                  }
+                }
+              },
+              {
+                "id": "set-splash",
+                "type": "button",
+                "text": "Set splash",
+                "clickedText": "Set splash",
+                "actions": {
+                  "click": {
+                    "file": "ui/ui/studio.js",
+                    "function": "studio.setSplash()"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "application": {
+    "id": "org.marino.studio",
+    "name": "Marino Framework Studio"
+  },
+  "platforms": [
+    "linux",
+    "windows",
+    "android",
+    "web"
+  ],
+  "components": [
+    "workspace",
+    "file"
+  ],
+  "includes": [
+    "ui/ui/ui.ui"
+  ]
+}
