@@ -1,6 +1,7 @@
 {
   "scripts": [
-    "studio-console.js"
+    "console.js",
+    "search.js"
   ],
   "ui": {
     "controls": {
@@ -17,24 +18,129 @@
         },
         "children": [
           {
-            "id": "console-toggle",
-            "type": "button",
-            "text": "Show console",
-            "clickedText": "Show console",
-            "actions": {
-              "click": {
-                "function": "studio.toggleConsole()"
+            "id": "console-tabs",
+            "type": "tabs",
+            "selectedIndex": 0,
+            "leading": [
+              {
+                "id": "console-toggle",
+                "type": "button",
+                "icon": "up",
+                "text": "Show console",
+                "clickedText": "Show console",
+                "margin": 0,
+                "actions": {
+                  "click": {
+                    "function": "studio.toggleConsole()"
+                  }
+                }
               }
-            }
+            ],
+            "actions": {
+              "change": {
+                "function": "studio.bottomTabChanged()"
+              }
+            },
+            "children": [
+              {
+                "id": "console-log",
+                "type": "textArea",
+                "label": "Console",
+                "title": "Console",
+                "value": "",
+                "height": 140,
+                "readOnly": true,
+                "followEnd": true
+              },
+              {
+                "id": "search-results",
+                "type": "list",
+                "label": "Results",
+                "title": "Search",
+                "height": 140,
+                "options": [
+                  "(no matches)"
+                ],
+                "selectedIndex": 0,
+                "actions": {
+                  "change": {
+                    "function": "studio.searchHit()"
+                  }
+                }
+              }
+            ]
           },
           {
-            "id": "console-log",
-            "type": "textArea",
-            "label": "Console",
-            "value": "",
-            "height": 140,
-            "readOnly": true,
-            "followEnd": true
+            "id": "find-in-files",
+            "type": "dialog",
+            "label": "Find in Files",
+            "children": [
+              {
+                "id": "find-text",
+                "type": "textField",
+                "label": "Find",
+                "value": "",
+                "width": 320,
+                "actions": {
+                  "enter": {
+                    "function": "studio.confirmFind()"
+                  }
+                }
+              },
+              {
+                "id": "find-case",
+                "type": "checkbox",
+                "label": "Case sensitive",
+                "checked": false
+              },
+              {
+                "id": "find-word",
+                "type": "checkbox",
+                "label": "Complete word",
+                "checked": false
+              },
+              {
+                "id": "find-regex",
+                "type": "checkbox",
+                "label": "Regular expression",
+                "checked": false
+              },
+              {
+                "id": "find-actions",
+                "type": "group",
+                "layout": {
+                  "type": "horizontal",
+                  "spread": false,
+                  "align": "end"
+                },
+                "children": [
+                  {
+                    "id": "find-cancel",
+                    "type": "button",
+                    "text": "Cancel",
+                    "clickedText": "Cancel",
+                    "width": 88,
+                    "actions": {
+                      "click": {
+                        "function": "studio.cancelFind()"
+                      }
+                    }
+                  },
+                  {
+                    "id": "find-ok",
+                    "type": "button",
+                    "text": "Find",
+                    "clickedText": "Find",
+                    "width": 88,
+                    "actions": {
+                      "click": {
+                        "function": "studio.confirmFind()"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
           }
         ]
       }

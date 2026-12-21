@@ -1,6 +1,6 @@
 {
   "application": {
-    "id": "org.marino.studio",
+    "id": "com.marinoland.studio",
     "name": "Marino Framework Studio"
   },
   "platforms": [
@@ -14,6 +14,6 @@
     "file"
   ],
   "includes": [
-    "ui/ui/ui.ui"
+    "ui/main-window/main-window.ui"
   ]
 }

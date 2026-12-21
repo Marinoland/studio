@@ -19,6 +19,20 @@
             }
           },
           {
+            "text": "Back  Alt+Left",
+            "message": "Back",
+            "action": {
+              "function": "studio.back()"
+            }
+          },
+          {
+            "text": "Forward  Alt+Right",
+            "message": "Forward",
+            "action": {
+              "function": "studio.forward()"
+            }
+          },
+          {
             "text": "Save  Ctrl+S",
             "message": "Save",
             "action": {
@@ -71,6 +85,13 @@
             "action": {
               "function": "studio.redo()"
             }
+          },
+          {
+            "text": "Find in Files  Ctrl+Shift+F",
+            "message": "Find in Files",
+            "action": {
+              "function": "studio.showFind()"
+            }
           }
         ]
       },
@@ -78,7 +99,7 @@
         "label": "Action",
         "items": [
           {
-            "text": "Build  Ctrl+B",
+            "text": "Build  Ctrl+Shift+B",
             "message": "Build",
             "action": {
               "function": "studio.buildProject()"

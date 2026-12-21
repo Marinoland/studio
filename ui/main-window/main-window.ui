@@ -1,0 +1,110 @@
+{
+  "includes": [
+    "../browser/browser.ui",
+    "../pages/project/project.ui",
+    "../pages/scene/scene.ui",
+    "../pages/component/component.ui",
+    "../pages/design/design.ui",
+    "../pages/script/script.ui",
+    "../pages/assets/assets.ui",
+    "../console/console.ui",
+    "../menus/menus.ui"
+  ],
+  "scripts": [
+    "../browser/state.js",
+    "../browser/support.js",
+    "../browser/platform.js",
+    "../browser/files.js",
+    "../browser/open-project.js",
+    "../browser/history.js",
+    "../browser/vi.js",
+    "build.js",
+    "main-window.js"
+  ],
+  "ui": {
+    "theme": {
+      "backgroundColor": "#222830",
+      "foregroundColor": "#e6edf3"
+    },
+    "window": {
+      "title": "Marino Studio",
+      "width": 1180,
+      "height": 760,
+      "status": true,
+      "backgroundColor": "#222830",
+      "foregroundColor": "#e6edf3",
+      "layout": {
+        "type": "vertical",
+        "spread": false,
+        "children": [
+          {
+            "id": "body",
+            "type": "group",
+            "layout": {
+              "type": "horizontal"
+            },
+            "children": [
+              "browser",
+              {
+                "id": "pages",
+                "type": "group",
+                "height": "100%",
+                "backgroundColor": "#222830",
+                "padding": 12,
+                "layout": {
+                  "type": "vertical",
+                  "spread": false
+                },
+                "children": [
+                  {
+                    "id": "back-row",
+                    "type": "group",
+                    "width": "100%",
+                    "layout": {
+                      "type": "horizontal",
+                      "spread": false,
+                      "align": "start"
+                    },
+                    "children": [
+                      {
+                        "id": "back",
+                        "type": "button",
+                        "icon": "back",
+                        "text": "Back",
+                        "clickedText": "Back",
+                        "actions": {
+                          "click": {
+                            "function": "studio.back()"
+                          }
+                        }
+                      },
+                      {
+                        "id": "forward",
+                        "type": "button",
+                        "icon": "forward",
+                        "text": "Forward",
+                        "clickedText": "Forward",
+                        "actions": {
+                          "click": {
+                            "function": "studio.forward()"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "design",
+                  "project",
+                  "scene",
+                  "component",
+                  "script",
+                  "assets",
+                  "console"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

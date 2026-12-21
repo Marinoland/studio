@@ -1,11 +1,12 @@
 {
   "scripts": [
-    "studio-state.js",
-    "studio-support.js",
-    "studio-platform.js",
-    "studio-files.js",
-    "studio-project.js",
-    "studio-history.js"
+    "state.js",
+    "support.js",
+    "platform.js",
+    "files.js",
+    "open-project.js",
+    "history.js",
+    "vi.js"
   ],
   "ui": {
     "controls": {
@@ -125,30 +126,141 @@
             "actions": {
               "change": {
                 "function": "studio.fileChanged()"
+              },
+              "reorder": {
+                "function": "return studio.fileReorder(event);"
+              },
+              "context": {
+                "function": "studio.fileContext(event)"
               }
-            }
+            },
+            "contextMenu": [
+              {
+                "text": "New folder",
+                "message": "New folder",
+                "action": {
+                  "function": "studio.beginNewFolder()"
+                }
+              },
+              {
+                "text": "Rename",
+                "message": "Rename",
+                "action": {
+                  "function": "studio.beginRenameFile()"
+                }
+              },
+              {
+                "text": "Delete",
+                "message": "Delete",
+                "action": {
+                  "function": "studio.deleteFile()"
+                }
+              }
+            ]
           },
           {
-            "id": "project-settings-row",
-            "type": "group",
-            "layout": {
-              "type": "horizontal",
-              "spread": false,
-              "align": "start"
-            },
+            "id": "rename-file",
+            "type": "dialog",
+            "label": "Rename",
             "children": [
               {
-                "id": "project-settings-button",
-                "type": "button",
-                "icon": "settings",
-                "text": "Project settings",
-                "clickedText": "Project settings",
-                "width": 40,
+                "id": "rename-file-name",
+                "type": "textField",
+                "label": "Name",
+                "value": "",
                 "actions": {
-                  "click": {
-                    "function": "studio.showProjectSettings()"
+                  "enter": {
+                    "function": "studio.confirmRenameFile()"
                   }
                 }
+              },
+              {
+                "id": "rename-file-actions",
+                "type": "group",
+                "layout": {
+                  "type": "horizontal",
+                  "spread": false,
+                  "align": "end"
+                },
+                "children": [
+                  {
+                    "id": "rename-file-cancel",
+                    "type": "button",
+                    "text": "Cancel",
+                    "clickedText": "Cancel",
+                    "width": 88,
+                    "actions": {
+                      "click": {
+                        "function": "studio.cancelRenameFile()"
+                      }
+                    }
+                  },
+                  {
+                    "id": "rename-file-ok",
+                    "type": "button",
+                    "text": "OK",
+                    "clickedText": "OK",
+                    "width": 88,
+                    "actions": {
+                      "click": {
+                        "function": "studio.confirmRenameFile()"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "new-folder",
+            "type": "dialog",
+            "label": "New folder",
+            "children": [
+              {
+                "id": "new-folder-name",
+                "type": "textField",
+                "label": "Name",
+                "value": "",
+                "actions": {
+                  "enter": {
+                    "function": "studio.confirmNewFolder()"
+                  }
+                }
+              },
+              {
+                "id": "new-folder-actions",
+                "type": "group",
+                "layout": {
+                  "type": "horizontal",
+                  "spread": false,
+                  "align": "end"
+                },
+                "children": [
+                  {
+                    "id": "new-folder-cancel",
+                    "type": "button",
+                    "text": "Cancel",
+                    "clickedText": "Cancel",
+                    "width": 88,
+                    "actions": {
+                      "click": {
+                        "function": "studio.cancelNewFolder()"
+                      }
+                    }
+                  },
+                  {
+                    "id": "new-folder-ok",
+                    "type": "button",
+                    "text": "OK",
+                    "clickedText": "OK",
+                    "width": 88,
+                    "actions": {
+                      "click": {
+                        "function": "studio.confirmNewFolder()"
+                      }
+                    }
+                  }
+                ]
               }
             ]
           },
@@ -181,6 +293,22 @@
                 "actions": {
                   "input": {
                     "function": "studio.indentSpacesEdited()"
+                  }
+                }
+              },
+              {
+                "id": "keys-heading",
+                "type": "label",
+                "text": "Keys"
+              },
+              {
+                "id": "vi-keys",
+                "type": "checkbox",
+                "label": "Vi keys",
+                "checked": false,
+                "actions": {
+                  "change": {
+                    "function": "studio.viKeysEdited()"
                   }
                 }
               },

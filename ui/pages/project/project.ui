@@ -1,0 +1,308 @@
+{
+  "scripts": [
+    "project.js"
+  ],
+  "ui": {
+    "controls": {
+      "project": {
+        "type": "group",
+        "height": "100%",
+        "padding": 12,
+        "layout": {
+          "type": "vertical",
+          "spread": false
+        },
+        "children": [
+          {
+            "id": "project-path",
+            "type": "label",
+            "text": "No project"
+          },
+          {
+            "id": "project-columns",
+            "type": "group",
+            "height": "100%",
+            "layout": {
+              "type": "vertical",
+              "align": "start",
+              "media": [
+                {
+                  "minWidth": 1040,
+                  "type": "horizontal"
+                }
+              ]
+            },
+            "children": [
+              {
+                "id": "project-fields",
+                "type": "group",
+                "backgroundColor": "#222830",
+                "padding": 12,
+                "borderStyle": "solid",
+                "borderColor": "#bbbbbb",
+                "borderWidth": 1,
+                "layout": {
+                  "type": "vertical",
+                  "spread": false
+                },
+                "children": [
+                  {
+                    "id": "project-settings-heading",
+                    "type": "label",
+                    "text": "Settings",
+                    "fontSize": 16
+                  },
+                  {
+                    "id": "project-application",
+                    "type": "label",
+                    "text": "Application"
+                  },
+                  {
+                    "id": "app-name",
+                    "type": "textField",
+                    "label": "Name",
+                    "value": "",
+                    "actions": {
+                      "input": {
+                        "function": "studio.entryEdited()"
+                      }
+                    }
+                  },
+                  {
+                    "id": "app-id",
+                    "type": "textField",
+                    "label": "Id",
+                    "value": "",
+                    "actions": {
+                      "input": {
+                        "function": "studio.entryEdited()"
+                      }
+                    }
+                  },
+                  {
+                    "id": "app-domain",
+                    "type": "textField",
+                    "label": "Domain",
+                    "value": "",
+                    "actions": {
+                      "input": {
+                        "function": "studio.entryEdited()"
+                      }
+                    }
+                  },
+                  {
+                    "id": "app-description",
+                    "type": "textField",
+                    "label": "Description",
+                    "value": "",
+                    "actions": {
+                      "input": {
+                        "function": "studio.entryEdited()"
+                      }
+                    }
+                  },
+                  {
+                    "id": "app-icon",
+                    "type": "textField",
+                    "label": "Icon",
+                    "value": "",
+                    "actions": {
+                      "input": {
+                        "function": "studio.entryEdited()"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "project-side",
+                "type": "scrollPanel",
+                "label": "Build",
+                "height": "100%",
+                "backgroundColor": "#222830",
+                "padding": 12,
+                "children": [
+                  {
+                    "id": "project-interface",
+                    "type": "label",
+                    "text": "Interface"
+                  },
+                  {
+                    "id": "supported-platforms",
+                    "type": "label",
+                    "text": "Supported platforms"
+                  },
+                  {
+                    "id": "platform-linux",
+                    "type": "checkbox",
+                    "label": "Linux",
+                    "checked": true,
+                    "actions": {
+                      "change": {
+                        "function": "studio.platformsEdited()"
+                      }
+                    }
+                  },
+                  {
+                    "id": "platform-windows",
+                    "type": "checkbox",
+                    "label": "Windows",
+                    "checked": true,
+                    "actions": {
+                      "change": {
+                        "function": "studio.platformsEdited()"
+                      }
+                    }
+                  },
+                  {
+                    "id": "platform-android",
+                    "type": "checkbox",
+                    "label": "Android",
+                    "checked": true,
+                    "actions": {
+                      "change": {
+                        "function": "studio.platformsEdited()"
+                      }
+                    }
+                  },
+                  {
+                    "id": "platform-web",
+                    "type": "checkbox",
+                    "label": "Web",
+                    "checked": true,
+                    "actions": {
+                      "change": {
+                        "function": "studio.platformsEdited()"
+                      }
+                    }
+                  },
+                  {
+                    "id": "project-components",
+                    "type": "label",
+                    "text": "Components"
+                  },
+                  {
+                    "id": "component-accelerometer",
+                    "type": "checkbox",
+                    "label": "Accelerometer",
+                    "checked": false,
+                    "actions": {
+                      "change": {
+                        "function": "studio.entryEdited()"
+                      }
+                    }
+                  },
+                  {
+                    "id": "component-ads",
+                    "type": "checkbox",
+                    "label": "Ads",
+                    "checked": false,
+                    "actions": {
+                      "change": {
+                        "function": "studio.entryEdited()"
+                      }
+                    }
+                  },
+                  {
+                    "id": "component-crypto",
+                    "type": "checkbox",
+                    "label": "Crypto",
+                    "checked": false,
+                    "actions": {
+                      "change": {
+                        "function": "studio.entryEdited()"
+                      }
+                    }
+                  },
+                  {
+                    "id": "component-file",
+                    "type": "checkbox",
+                    "label": "File",
+                    "checked": false,
+                    "actions": {
+                      "change": {
+                        "function": "studio.entryEdited()"
+                      }
+                    }
+                  },
+                  {
+                    "id": "component-graphics",
+                    "type": "checkbox",
+                    "label": "Graphics",
+                    "checked": false,
+                    "actions": {
+                      "change": {
+                        "function": "studio.entryEdited()"
+                      }
+                    }
+                  },
+                  {
+                    "id": "component-http",
+                    "type": "checkbox",
+                    "label": "HTTP",
+                    "checked": false,
+                    "actions": {
+                      "change": {
+                        "function": "studio.entryEdited()"
+                      }
+                    }
+                  },
+                  {
+                    "id": "component-oauth",
+                    "type": "checkbox",
+                    "label": "OAuth",
+                    "checked": false,
+                    "actions": {
+                      "change": {
+                        "function": "studio.entryEdited()"
+                      }
+                    }
+                  },
+                  {
+                    "id": "component-sound",
+                    "type": "checkbox",
+                    "label": "Sound",
+                    "checked": false,
+                    "actions": {
+                      "change": {
+                        "function": "studio.entryEdited()"
+                      }
+                    }
+                  },
+                  {
+                    "id": "component-workspace",
+                    "type": "checkbox",
+                    "label": "Workspace",
+                    "checked": false,
+                    "actions": {
+                      "change": {
+                        "function": "studio.entryEdited()"
+                      }
+                    }
+                  },
+                  {
+                    "id": "build-platform",
+                    "type": "radioGroup",
+                    "label": "Build platform",
+                    "options": [
+                      "Linux",
+                      "Windows",
+                      "Android",
+                      "Web"
+                    ],
+                    "selectedIndex": 0,
+                    "actions": {
+                      "change": {
+                        "function": "studio.buildPlatformEdited()"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

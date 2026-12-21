@@ -1,0 +1,237 @@
+{
+  "scripts": [
+    "scene.js"
+  ],
+  "ui": {
+    "controls": {
+      "scene": {
+        "type": "group",
+        "height": "100%",
+        "padding": 12,
+        "layout": {
+          "type": "vertical",
+          "spread": false
+        },
+        "children": [
+          {
+            "id": "scene-path",
+            "type": "label",
+            "text": "No scene"
+          },
+          {
+            "id": "scene-fields",
+            "type": "scrollPanel",
+            "label": "Scene",
+            "height": "100%",
+            "backgroundColor": "#222830",
+            "padding": 12,
+            "children": [
+              {
+                "id": "scene-camera-label",
+                "type": "label",
+                "text": "Camera. Leave these empty to keep the default camera."
+              },
+              {
+                "id": "scene-cam-x",
+                "type": "textField",
+                "label": "Camera x",
+                "value": "",
+                "actions": {
+                  "input": {
+                    "function": "studio.sceneEdited()"
+                  }
+                }
+              },
+              {
+                "id": "scene-cam-y",
+                "type": "textField",
+                "label": "Camera y",
+                "value": "",
+                "actions": {
+                  "input": {
+                    "function": "studio.sceneEdited()"
+                  }
+                }
+              },
+              {
+                "id": "scene-cam-z",
+                "type": "textField",
+                "label": "Camera z",
+                "value": "",
+                "actions": {
+                  "input": {
+                    "function": "studio.sceneEdited()"
+                  }
+                }
+              },
+              {
+                "id": "scene-cam-tx",
+                "type": "textField",
+                "label": "Target x",
+                "value": "",
+                "actions": {
+                  "input": {
+                    "function": "studio.sceneEdited()"
+                  }
+                }
+              },
+              {
+                "id": "scene-cam-ty",
+                "type": "textField",
+                "label": "Target y",
+                "value": "",
+                "actions": {
+                  "input": {
+                    "function": "studio.sceneEdited()"
+                  }
+                }
+              },
+              {
+                "id": "scene-cam-tz",
+                "type": "textField",
+                "label": "Target z",
+                "value": "",
+                "actions": {
+                  "input": {
+                    "function": "studio.sceneEdited()"
+                  }
+                }
+              },
+              {
+                "id": "scene-cam-fov",
+                "type": "textField",
+                "label": "Field of view",
+                "value": "",
+                "actions": {
+                  "input": {
+                    "function": "studio.sceneEdited()"
+                  }
+                }
+              },
+              {
+                "id": "scene-objects-label",
+                "type": "label",
+                "text": "Objects"
+              },
+              {
+                "id": "scene-objects",
+                "type": "list",
+                "label": "Objects",
+                "height": 140,
+                "options": [
+                  "(none)"
+                ],
+                "selectedIndex": 0,
+                "actions": {
+                  "change": {
+                    "function": "studio.sceneObjectChosen()"
+                  }
+                }
+              },
+              {
+                "id": "scene-object-actions",
+                "type": "group",
+                "layout": {
+                  "type": "horizontal",
+                  "spread": false
+                },
+                "children": [
+                  {
+                    "id": "scene-add",
+                    "type": "button",
+                    "icon": "add",
+                    "text": "Add object",
+                    "clickedText": "Add object",
+                    "actions": {
+                      "click": {
+                        "function": "studio.sceneAddObject()"
+                      }
+                    }
+                  },
+                  {
+                    "id": "scene-remove",
+                    "type": "button",
+                    "icon": "delete",
+                    "text": "Remove object",
+                    "clickedText": "Remove object",
+                    "actions": {
+                      "click": {
+                        "function": "studio.sceneRemoveObject()"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "scene-id",
+                "type": "textField",
+                "label": "Id",
+                "value": "",
+                "actions": {
+                  "input": {
+                    "function": "studio.sceneEdited()"
+                  }
+                }
+              },
+              {
+                "id": "scene-component",
+                "type": "textField",
+                "label": "Component",
+                "value": "",
+                "actions": {
+                  "input": {
+                    "function": "studio.sceneEdited()"
+                  }
+                }
+              },
+              {
+                "id": "scene-x",
+                "type": "textField",
+                "label": "X",
+                "value": "",
+                "actions": {
+                  "input": {
+                    "function": "studio.sceneEdited()"
+                  }
+                }
+              },
+              {
+                "id": "scene-y",
+                "type": "textField",
+                "label": "Y",
+                "value": "",
+                "actions": {
+                  "input": {
+                    "function": "studio.sceneEdited()"
+                  }
+                }
+              },
+              {
+                "id": "scene-z",
+                "type": "textField",
+                "label": "Z",
+                "value": "",
+                "actions": {
+                  "input": {
+                    "function": "studio.sceneEdited()"
+                  }
+                }
+              },
+              {
+                "id": "scene-rotation",
+                "type": "textField",
+                "label": "Rotation",
+                "value": "",
+                "actions": {
+                  "input": {
+                    "function": "studio.sceneEdited()"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}
