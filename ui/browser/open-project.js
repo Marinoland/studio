@@ -171,8 +171,8 @@ studioState.reloadProjectUi = function() {
       studioState.designRootIds = [];
       studioState.selectedPath = [];
       studioState.busy = false;
-      studioState.showPage("design");
       studioState.paintDesigner();
+      studioState.showPage("design");
     });
   });
 };

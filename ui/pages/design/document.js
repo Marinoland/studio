@@ -228,6 +228,8 @@ studioState.packUiDocument = function(doc, state, force) {
 studioState.attachUi = function(found, foundPath, done) {
   var listed;
   var loaded;
+  var pending = 0;
+  var initializing = true;
   var index;
   studioState.uiPartState = null;
   if (!found) {
@@ -242,37 +244,35 @@ studioState.attachUi = function(found, foundPath, done) {
     done();
     return;
   }
-  loaded = [];
-  index = 0;
-  function nextInclude() {
-    var include;
+  loaded = new Array(listed.length);
+  function finishIncludes() {
+    if (initializing || pending) return;
+    studioState.takeUiParts(found, loaded);
+    done();
+  }
+  function loadInclude(include, position) {
     var child;
-    if (index >= listed.length) {
-      studioState.takeUiParts(found, loaded);
-      done();
-      return;
-    }
-    include = listed[index];
-    index++;
-    if (typeof include !== "string") {
-      nextInclude();
-      return;
-    }
+    if (typeof include !== "string") return;
     child = studioState.joinPath(foundPath, include);
+    pending++;
     api.workspace.read(studioState.project, child).then(function(text) {
-      var parsed = null;
+      var parsed;
       try {
         parsed = JSON.parse(text);
       } catch (error) {
         parsed = null;
       }
-      if (parsed) loaded.push({ path: child, doc: parsed, text: text });
-      nextInclude();
+      if (parsed) loaded[position] = { path: child, doc: parsed, text: text };
+      pending--;
+      finishIncludes();
     }, function() {
-      nextInclude();
+      pending--;
+      finishIncludes();
     });
   }
-  nextInclude();
+  for (index = 0; index < listed.length; index++) loadInclude(listed[index], index);
+  initializing = false;
+  finishIncludes();
 };
 
 studioState.installFragment = function(doc, path) {

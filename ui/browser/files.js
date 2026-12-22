@@ -160,8 +160,8 @@ studioState.showDesignFile = function(path) {
     first = roots.length ? studioState.controlPath(roots[0]) : null;
     studioState.selectedPath = first ? first.slice() : [];
   }
-  studioState.showPage("design");
   studioState.paintDesigner();
+  studioState.showPage("design");
 };
 
 studioState.loadDesignDocument = function(path) {
@@ -204,16 +204,16 @@ studioState.loadDesignDocument = function(path) {
         studioState.designFile = "";
         studioState.designRootIds = [];
         studioState.selectedPath = [];
-        studioState.showPage("design");
         studioState.paintDesigner();
+        studioState.showPage("design");
       });
       return;
     }
     if (doc.ui.controls && typeof doc.ui.controls === "object" && studioState.keysOf(doc.ui.controls).length) {
       studioState.installFragment(doc, path);
       studioState.busy = false;
-      studioState.showPage("design");
       studioState.paintDesigner();
+      studioState.showPage("design");
       return;
     }
     studioState.busy = false;
@@ -232,8 +232,8 @@ studioState.openUi = function(path) {
   state = studioState.uiPartState;
   if (state && state.fragment && path === studioState.uiPath) {
     studioState.designFile = path;
-    studioState.showPage("design");
     studioState.paintDesigner();
+    studioState.showPage("design");
     return;
   }
   if (path === studioState.uiPath || studioState.partFile(path)) {
