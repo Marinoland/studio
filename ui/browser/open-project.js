@@ -315,12 +315,8 @@ studio.confirmOpenProject = function() {
 
 studio.openProjectDialog = function() {
   if (studioState.busy) return;
-  if (api.platform && api.platform() === "web") {
+  if ((api.platform && api.platform() === "web") || !api.file || !api.file.open) {
     studioState.showOpenProjectList();
-    return;
-  }
-  if (!api.file || !api.file.open) {
-    studioState.message("Open is unavailable.");
     return;
   }
   studioState.busy = true;

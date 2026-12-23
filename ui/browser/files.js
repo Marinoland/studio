@@ -398,8 +398,13 @@ studioState.newFileText = function(name, extension) {
 
 studioState.hideAddFile = function() {
   studioState.addFileCreating = false;
-  dom.setVisible("add-file-kinds", false);
-  dom.setVisible("add-file-actions", false);
+  dom.suspendLayout();
+  try {
+    dom.setVisible("add-file-kinds", false);
+    dom.setVisible("add-file-actions", false);
+  } finally {
+    dom.resumeLayout();
+  }
 };
 
 studioState.showCreateFile = function() {
@@ -408,11 +413,16 @@ studioState.showCreateFile = function() {
     studioState.hideAddFile();
     return;
   }
-  studioState.hideNewProject();
-  studioState.addFileCreating = true;
-  dom.setValue("add-file-name", "");
-  dom.setVisible("add-file-kinds", true);
-  dom.setVisible("add-file-actions", true);
+  dom.suspendLayout();
+  try {
+    studioState.hideNewProject();
+    studioState.addFileCreating = true;
+    dom.setValue("add-file-name", "");
+    dom.setVisible("add-file-kinds", true);
+    dom.setVisible("add-file-actions", true);
+  } finally {
+    dom.resumeLayout();
+  }
 };
 
 studioState.showCreatedFile = function(name, text, extension) {
@@ -518,9 +528,14 @@ studioState.showNewProject = function() {
     studioState.hideNewProject();
     return;
   }
-  studioState.hideAddFile();
-  studioState.newProjectOpen = true;
-  dom.setVisible("new-project-row", true);
+  dom.suspendLayout();
+  try {
+    studioState.hideAddFile();
+    studioState.newProjectOpen = true;
+    dom.setVisible("new-project-row", true);
+  } finally {
+    dom.resumeLayout();
+  }
 };
 
 studio.showNewProject = studioState.showNewProject;

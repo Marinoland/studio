@@ -85,8 +85,13 @@ studioState.showPropFields = function(ids) {
   var shown = {};
   var i;
   for (i = 0; i < ids.length; i++) shown[ids[i]] = true;
-  for (i = 0; i < studioState.propFieldIds.length; i++) {
-    dom.setVisible(studioState.propFieldIds[i], !!shown[studioState.propFieldIds[i]]);
+  dom.suspendLayout();
+  try {
+    for (i = 0; i < studioState.propFieldIds.length; i++) {
+      dom.setVisible(studioState.propFieldIds[i], !!shown[studioState.propFieldIds[i]]);
+    }
+  } finally {
+    dom.resumeLayout();
   }
 };
 

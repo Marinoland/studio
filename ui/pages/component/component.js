@@ -95,8 +95,13 @@ studioState.showComponentFields = function(kind) {
   var ids = studioState.componentFieldsFor(kind);
   var i;
   for (i = 0; i < ids.length; i++) shown[ids[i]] = true;
-  for (i = 0; i < studioState.componentFieldIds.length; i++) {
-    dom.setVisible(studioState.componentFieldIds[i], !!shown[studioState.componentFieldIds[i]]);
+  dom.suspendLayout();
+  try {
+    for (i = 0; i < studioState.componentFieldIds.length; i++) {
+      dom.setVisible(studioState.componentFieldIds[i], !!shown[studioState.componentFieldIds[i]]);
+    }
+  } finally {
+    dom.resumeLayout();
   }
 };
 

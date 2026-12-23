@@ -10,8 +10,13 @@ studioState.applyConsole = function() {
   var showSearch = open && search;
   // Choose the page before showing it, so a closed panel stays closed.
   dom.setSelectedIndex("console-tabs", search ? 1 : 0);
-  dom.setVisible("console-log", showLog);
-  dom.setVisible("search-results", showSearch);
+  dom.suspendLayout();
+  try {
+    dom.setVisible("console-log", showLog);
+    dom.setVisible("search-results", showSearch);
+  } finally {
+    dom.resumeLayout();
+  }
   dom.setIcon("console-toggle", open ? "down" : "up");
   dom.setText("console-toggle", open ? "Hide console" : "Show console");
   if (showLog) dom.setValue("console-log", studioState.consoleText || "");

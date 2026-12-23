@@ -88,17 +88,22 @@ studioState.showPage = function(next) {
   if (next !== "design") studioState.searchNavPath = "";
   studioState.page = next;
   studioState.uiSerial++;
-  if (next !== "design") {
-    studioState.hideAddList();
-    if (studioState.hideScriptChoices) studioState.hideScriptChoices();
+  dom.suspendLayout();
+  try {
+    if (next !== "design") {
+      studioState.hideAddList();
+      if (studioState.hideScriptChoices) studioState.hideScriptChoices();
+    }
+    dom.setVisible("design", next === "design");
+    dom.setVisible("project", next === "project");
+    dom.setVisible("scene", next === "scene");
+    dom.setVisible("component", next === "component");
+    dom.setVisible("script", next === "script");
+    dom.setVisible("assets", next === "assets");
+    if (studioState.trackVisit) studioState.trackVisit();
+  } finally {
+    dom.resumeLayout();
   }
-  dom.setVisible("design", next === "design");
-  dom.setVisible("project", next === "project");
-  dom.setVisible("scene", next === "scene");
-  dom.setVisible("component", next === "component");
-  dom.setVisible("script", next === "script");
-  dom.setVisible("assets", next === "assets");
-  if (studioState.trackVisit) studioState.trackVisit();
 };
 
 studioState.backStack = [];
@@ -163,9 +168,14 @@ studioState.refreshBackControls = function() {
   var canBack = !!(studioState.backStack && studioState.backStack.length);
   var canForward = !!(studioState.forwardStack && studioState.forwardStack.length);
   if (dom.setVisible) {
-    dom.setVisible("back", canBack);
-    dom.setVisible("forward", canForward);
-    dom.setVisible("back-row", canBack || canForward);
+    dom.suspendLayout();
+    try {
+      dom.setVisible("back", canBack);
+      dom.setVisible("forward", canForward);
+      dom.setVisible("back-row", canBack || canForward);
+    } finally {
+      dom.resumeLayout();
+    }
   }
   if (dom.setMenuEnabled) {
     dom.setMenuEnabled(studioState.backMenuText, canBack);
