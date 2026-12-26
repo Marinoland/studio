@@ -1,7 +1,4 @@
 {
-  "scripts": [
-    "component.js"
-  ],
   "ui": {
     "controls": {
       "component": {

@@ -1,8 +1,4 @@
 {
-  "scripts": [
-    "console.js",
-    "search.js"
-  ],
   "ui": {
     "controls": {
       "console": {

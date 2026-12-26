@@ -10,17 +10,6 @@
     "../console/console.ui",
     "../menus/menus.ui"
   ],
-  "scripts": [
-    "../browser/state.js",
-    "../browser/support.js",
-    "../browser/platform.js",
-    "../browser/files.js",
-    "../browser/open-project.js",
-    "../browser/history.js",
-    "../browser/vi.js",
-    "build.js",
-    "main-window.js"
-  ],
   "ui": {
     "theme": {
       "backgroundColor": "#222830",

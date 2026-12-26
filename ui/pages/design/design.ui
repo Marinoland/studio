@@ -1,9 +1,4 @@
 {
-  "scripts": [
-    "document.js",
-    "design.js",
-    "props.js"
-  ],
   "ui": {
     "controls": {
       "design": {
@@ -221,76 +216,6 @@
               "spread": false
             },
             "children": [
-              {
-                "id": "ui-scripts-block",
-                "type": "group",
-                "padding": 12,
-                "layout": {
-                  "type": "vertical",
-                  "spread": false
-                },
-                "children": [
-                  {
-                    "id": "ui-scripts-heading",
-                    "type": "label",
-                    "text": "Scripts"
-                  },
-                  {
-                    "id": "ui-scripts",
-                    "type": "list",
-                    "label": "Included",
-                    "height": 120,
-                    "options": [
-                      "(none)"
-                    ],
-                    "selectedIndex": 0
-                  },
-                  {
-                    "id": "ui-script-actions",
-                    "type": "group",
-                    "layout": {
-                      "type": "horizontal",
-                      "spread": false
-                    },
-                    "children": [
-                      {
-                        "id": "ui-script-include",
-                        "type": "button",
-                        "icon": "add",
-                        "text": "Include",
-                        "clickedText": "Include",
-                        "actions": {
-                          "click": {
-                            "function": "studio.toggleScriptChoices()"
-                          }
-                        }
-                      },
-                      {
-                        "id": "ui-script-remove",
-                        "type": "button",
-                        "icon": "delete",
-                        "text": "Remove",
-                        "clickedText": "Remove",
-                        "actions": {
-                          "click": {
-                            "function": "studio.removeScript()"
-                          }
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "id": "ui-script-choices",
-                    "type": "list",
-                    "label": "Script",
-                    "height": 120,
-                    "options": [
-                      "(none)"
-                    ],
-                    "selectedIndex": 0
-                  }
-                ]
-              },
               {
                 "id": "props",
                 "type": "scrollPanel",

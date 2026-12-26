@@ -1,7 +1,4 @@
 {
-  "scripts": [
-    "scene.js"
-  ],
   "ui": {
     "controls": {
       "scene": {

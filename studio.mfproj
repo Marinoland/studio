@@ -10,7 +10,8 @@
     "web"
   ],
   "components": [
-    "workspace"
+    "workspace",
+    "file"
   ],
   "includes": [
     "ui/main-window/main-window.ui"

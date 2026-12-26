@@ -1,127 +1,132 @@
-studioState.platformLabel = function(name) {
-  var index = studioState.indexOf(studioState.platformNames, name);
-  return index < 0 ? "" : studioState.platformLabels[index];
-};
+function StudioPlatformController(stores, services, api, dom) {
+  var controls = dom;
+  var self = this;
 
-studioState.applyPlatform = function(name, announce) {
-  var label = studioState.platformLabel(name);
-  if (!label) return false;
-  studioState.platform = name;
-  if (dom.setMenuChoice) dom.setMenuChoice("platform", label);
-  studioState.quiet++;
-  if (dom.setValue) dom.setValue("build-platform", label);
-  studioState.quiet--;
-  if (announce) dom.setStatus("Platform set to " + label + ".");
-  return true;
-};
+  this.platformLabel = function(name) {
+    var index = services.utilities.indexOf(stores.workspace.platformNames, name);
+    return index < 0 ? "" : stores.workspace.platformLabels[index];
+  };
 
-studioState.supportedPlatforms = function(record) {
-  var listed;
-  var found = [];
-  var i;
-  var name;
-  if (!record || !Object.prototype.hasOwnProperty.call(record, "platforms")) {
-    return studioState.platformNames.slice();
-  }
-  listed = record.platforms;
-  if (Object.prototype.toString.call(listed) !== "[object Array]" || !listed.length) return null;
-  for (i = 0; i < listed.length; i++) {
-    name = listed[i];
-    if (studioState.indexOf(studioState.platformNames, name) < 0 || studioState.indexOf(listed, name) !== i) return null;
-  }
-  for (i = 0; i < studioState.platformNames.length; i++) {
-    name = studioState.platformNames[i];
-    if (studioState.indexOf(listed, name) >= 0) found.push(name);
-  }
-  return found.length ? found : null;
-};
+  this.applyPlatform = function(name, announce) {
+    var label = self.platformLabel(name);
+    if (!label) return false;
+    stores.workspace.platform = name;
+    if (controls.setMenuChoice) controls.setMenuChoice("platform", label);
+    stores.shell.quiet++;
+    if (controls.setValue) controls.setValue("build-platform", label);
+    stores.shell.quiet--;
+    if (announce) controls.setStatus("Platform set to " + label + ".");
+    return true;
+  };
 
-studioState.platformsChanged = function() {
-  if (!studioState.entry) return false;
-  return !studioState.sameList(studioState.savedPlatforms, studioState.supportedPlatforms(studioState.entry));
-};
+  this.supportedPlatforms = function(record) {
+    var listed;
+    var found = [];
+    var i;
+    var name;
+    if (!record || !Object.prototype.hasOwnProperty.call(record, "platforms")) {
+      return stores.workspace.platformNames.slice();
+    }
+    listed = record.platforms;
+    if (Object.prototype.toString.call(listed) !== "[object Array]" || !listed.length) return null;
+    for (i = 0; i < listed.length; i++) {
+      name = listed[i];
+      if (services.utilities.indexOf(stores.workspace.platformNames, name) < 0 || services.utilities.indexOf(listed, name) !== i) return null;
+    }
+    for (i = 0; i < stores.workspace.platformNames.length; i++) {
+      name = stores.workspace.platformNames[i];
+      if (services.utilities.indexOf(listed, name) >= 0) found.push(name);
+    }
+    return found.length ? found : null;
+  };
 
-studioState.rememberPlatforms = function() {
-  var supported = studioState.entry ? studioState.supportedPlatforms(studioState.entry) : null;
-  studioState.savedPlatforms = supported ? supported.slice() : null;
-};
+  this.platformsChanged = function() {
+    if (!stores.workspace.entry) return false;
+    return !services.utilities.sameList(stores.workspace.savedPlatforms, self.supportedPlatforms(stores.workspace.entry));
+  };
 
-studioState.showPlatforms = function() {
-  var supported = studioState.entry ? studioState.supportedPlatforms(studioState.entry) : studioState.platformNames.slice();
-  var i;
-  if (!supported) supported = [];
-  studioState.quiet++;
-  for (i = 0; i < studioState.platformNames.length; i++) {
-    dom.setChecked("platform-" + studioState.platformNames[i], studioState.indexOf(supported, studioState.platformNames[i]) >= 0);
-  }
-  studioState.quiet--;
-};
+  this.rememberPlatforms = function() {
+    var supported = stores.workspace.entry ? self.supportedPlatforms(stores.workspace.entry) : null;
+    stores.workspace.savedPlatforms = supported ? supported.slice() : null;
+  };
 
-studioState.platformAllowed = function(name) {
-  var supported;
-  if (studioState.indexOf(studioState.platformNames, name) < 0) return false;
-  if (!studioState.entry) return true;
-  supported = studioState.supportedPlatforms(studioState.entry);
-  return !!supported && studioState.indexOf(supported, name) >= 0;
-};
+  this.showPlatforms = function() {
+    var supported = stores.workspace.entry ? self.supportedPlatforms(stores.workspace.entry) : stores.workspace.platformNames.slice();
+    var i;
+    if (!supported) supported = [];
+    stores.shell.quiet++;
+    for (i = 0; i < stores.workspace.platformNames.length; i++) {
+      controls.setChecked("platform-" + stores.workspace.platformNames[i], services.utilities.indexOf(supported, stores.workspace.platformNames[i]) >= 0);
+    }
+    stores.shell.quiet--;
+  };
 
-studioState.unsupportedText = function(name) {
-  if (studioState.entry && !studioState.supportedPlatforms(studioState.entry)) return "This project's platforms are not valid.";
-  return studioState.platformLabel(name) + " is not supported by this project.";
-};
+  this.platformAllowed = function(name) {
+    var supported;
+    if (services.utilities.indexOf(stores.workspace.platformNames, name) < 0) return false;
+    if (!stores.workspace.entry) return true;
+    supported = self.supportedPlatforms(stores.workspace.entry);
+    return !!supported && services.utilities.indexOf(supported, name) >= 0;
+  };
 
-studioState.selectBuildPlatform = function() {
-  var name = api.platform ? api.platform() : "";
-  if (!studioState.applyPlatform(name, false)) studioState.applyPlatform("linux", false);
-};
+  this.unsupportedText = function(name) {
+    if (stores.workspace.entry && !self.supportedPlatforms(stores.workspace.entry)) return "This project's platforms are not valid.";
+    return self.platformLabel(name) + " is not supported by this project.";
+  };
 
-studio.selectPlatform = function(name) {
-  var previous = studioState.platform;
-  if (!studioState.platformLabel(name)) {
-    studioState.message("A platform is required.");
-    studioState.applyPlatform(previous, false);
-    return;
-  }
-  if (!studioState.platformAllowed(name)) {
-    studioState.message(studioState.unsupportedText(name));
-    studioState.applyPlatform(previous, false);
-    return;
-  }
-  studioState.applyPlatform(name, true);
-};
+  this.selectBuildPlatform = function() {
+    var name = api.platform ? api.platform() : "";
+    if (!self.applyPlatform(name, false)) self.applyPlatform("linux", false);
+  };
 
-studio.platformsEdited = function() {
-  var chosen = [];
-  var i;
-  var name;
-  var before;
-  if (studioState.quiet || studioState.restoring) return;
-  if (!studioState.entry || studioState.busy) {
-    studioState.showPlatforms();
-    return;
-  }
-  for (i = 0; i < studioState.platformNames.length; i++) {
-    name = studioState.platformNames[i];
-    if (dom.getChecked("platform-" + name)) chosen.push(name);
-  }
-  if (!chosen.length) {
-    studioState.message("A project needs at least one platform.");
-    studioState.showPlatforms();
-    dom.setStatus("A project needs at least one platform.");
-    return;
-  }
-  before = studioState.beginChange();
-  studioState.entry.platforms = chosen;
-  studioState.finishChange(before);
-  if (studioState.indexOf(chosen, studioState.platform) < 0) studioState.applyPlatform(chosen[0], true);
-};
+  this.selectPlatform = function(name) {
+    var previous = stores.workspace.platform;
+    if (!self.platformLabel(name)) {
+      services.uiShell.message("A platform is required.");
+      self.applyPlatform(previous, false);
+      return;
+    }
+    if (!self.platformAllowed(name)) {
+      services.uiShell.message(self.unsupportedText(name));
+      self.applyPlatform(previous, false);
+      return;
+    }
+    self.applyPlatform(name, true);
+  };
 
-studio.buildPlatformEdited = function() {
-  var label;
-  var index;
-  if (studioState.quiet || studioState.busy) return;
-  label = dom.getValue("build-platform");
-  index = studioState.indexOf(studioState.platformLabels, label);
-  if (index < 0) return;
-  studio.selectPlatform(studioState.platformNames[index]);
-};
+  this.platformsEdited = function() {
+    var chosen = [];
+    var i;
+    var name;
+    var before;
+    if (stores.shell.quiet || stores.editor.restoring) return;
+    if (!stores.workspace.entry || stores.shell.busy) {
+      self.showPlatforms();
+      return;
+    }
+    for (i = 0; i < stores.workspace.platformNames.length; i++) {
+      name = stores.workspace.platformNames[i];
+      if (controls.getChecked("platform-" + name)) chosen.push(name);
+    }
+    if (!chosen.length) {
+      services.uiShell.message("A project needs at least one platform.");
+      self.showPlatforms();
+      controls.setStatus("A project needs at least one platform.");
+      return;
+    }
+    before = services.historySnapshot.beginChange();
+    stores.workspace.entry.platforms = chosen;
+    services.historyController.finishChange(before);
+    if (services.utilities.indexOf(chosen, stores.workspace.platform) < 0) self.applyPlatform(chosen[0], true);
+  };
+
+  this.buildPlatformEdited = function() {
+    var label;
+    var index;
+    if (stores.shell.quiet || stores.shell.busy) return;
+    label = controls.getValue("build-platform");
+    index = services.utilities.indexOf(stores.workspace.platformLabels, label);
+    if (index < 0) return;
+    self.selectPlatform(stores.workspace.platformNames[index]);
+  };
+}

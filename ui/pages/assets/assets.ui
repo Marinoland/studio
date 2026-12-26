@@ -1,7 +1,4 @@
 {
-  "scripts": [
-    "assets.js"
-  ],
   "ui": {
     "controls": {
       "assets": {

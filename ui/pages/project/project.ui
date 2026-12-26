@@ -1,7 +1,4 @@
 {
-  "scripts": [
-    "project.js"
-  ],
   "ui": {
     "controls": {
       "project": {

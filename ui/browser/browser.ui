@@ -1,13 +1,4 @@
 {
-  "scripts": [
-    "state.js",
-    "support.js",
-    "platform.js",
-    "files.js",
-    "open-project.js",
-    "history.js",
-    "vi.js"
-  ],
   "ui": {
     "controls": {
       "browser": {

@@ -1,97 +1,104 @@
-studioState.showConsole = function(text) {
-  studioState.consoleText = text.length > 20000 ? text.substring(text.length - 20000) : text;
-  dom.setValue("console-log", studioState.consoleText);
-};
+function StudioConsoleController(stores, services, dom) {
+  var controls = dom;
+  var self = this;
 
-studioState.applyConsole = function() {
-  var open = !!studioState.consoleOpen;
-  var search = studioState.bottomTab === "search";
-  var showLog = open && !search;
-  var showSearch = open && search;
-  // Choose the page before showing it, so a closed panel stays closed.
-  dom.setSelectedIndex("console-tabs", search ? 1 : 0);
-  dom.suspendLayout();
-  try {
-    dom.setVisible("console-log", showLog);
-    dom.setVisible("search-results", showSearch);
-  } finally {
-    dom.resumeLayout();
-  }
-  dom.setIcon("console-toggle", open ? "down" : "up");
-  dom.setText("console-toggle", open ? "Hide console" : "Show console");
-  if (showLog) dom.setValue("console-log", studioState.consoleText || "");
-};
+  this.showConsole = function(text) {
+    stores.shell.consoleText = text.length > 20000 ? text.substring(text.length - 20000) : text;
+    controls.setValue("console-log", stores.shell.consoleText);
+  };
 
-studio.bottomTabChanged = function() {
-  if (studioState.quiet) return;
-  var index = dom.getSelectedIndex("console-tabs");
-  studioState.bottomTab = index === 1 ? "search" : "console";
-  studioState.consoleOpen = true;
-  studioState.applyConsole();
-};
-
-studio.showConsoleTab = function() {
-  studioState.bottomTab = "console";
-  studioState.consoleOpen = true;
-  studioState.applyConsole();
-};
-
-studio.showSearchTab = function() {
-  studioState.bottomTab = "search";
-  studioState.consoleOpen = true;
-  studioState.applyConsole();
-};
-
-studio.toggleConsole = function() {
-  studioState.consoleOpen = !studioState.consoleOpen;
-  studioState.applyConsole();
-  dom.setStatus(studioState.consoleOpen ? "Showing the console." : "Hiding the console.");
-};
-
-studioState.beginConsole = function(heading) {
-  studioState.consoleStreamed = false;
-  studioState.consoleOpen = true;
-  studioState.bottomTab = "console";
-  studioState.applyConsole();
-  studioState.showConsole(heading + "\n");
-};
-
-studioState.noteConsole = function(text) {
-  var chunk = text == null ? "" : String(text);
-  if (!chunk) return;
-  studioState.consoleStreamed = true;
-  studioState.showConsole(studioState.consoleText + chunk);
-};
-
-studioState.finishConsole = function(output) {
-  var extra = output == null ? "" : String(output);
-  if (studioState.consoleStreamed || !extra) return;
-  if (studioState.consoleText && studioState.consoleText.charAt(studioState.consoleText.length - 1) !== "\n" &&
-      extra.charAt(0) !== "\n") {
-    extra = "\n" + extra;
-  }
-  if (extra.charAt(extra.length - 1) !== "\n") extra = extra + "\n";
-  studioState.showConsole(studioState.consoleText + extra);
-};
-
-studioState.consoleProblem = function(error) {
-  var text = error && error.message ? error.message : String(error);
-  var newline = text.indexOf("\n");
-  var first = newline >= 0 ? text.substring(0, newline) : text;
-  if (studioState.consoleStreamed) {
-    if (first) studioState.showConsole(studioState.consoleText + first + "\n");
-  } else if (text) {
-    var block = text;
-    if (studioState.consoleText && studioState.consoleText.charAt(studioState.consoleText.length - 1) !== "\n") {
-      block = "\n" + block;
+  this.applyConsole = function() {
+    var open = !!stores.shell.consoleOpen;
+    var search = stores.shell.bottomTab === "search";
+    var showLog = open && !search;
+    var showSearch = open && search;
+    // Choose the page before showing it, so a closed panel stays closed.
+    controls.setSelectedIndex("console-tabs", search ? 1 : 0);
+    controls.suspendLayout();
+    try {
+      controls.setVisible("console-log", showLog);
+      controls.setVisible("search-results", showSearch);
+    } finally {
+      controls.resumeLayout();
     }
-    if (block.charAt(block.length - 1) !== "\n") block = block + "\n";
-    studioState.showConsole(studioState.consoleText + block);
-  }
-  studioState.problem(error);
-};
+    controls.setIcon("console-toggle", open ? "down" : "up");
+    controls.setText("console-toggle", open ? "Hide console" : "Show console");
+    if (showLog) controls.setValue("console-log", stores.shell.consoleText || "");
+  };
 
-studioState.refuseConsole = function(text) {
-  studioState.beginConsole(text);
-  studioState.message(text);
-};
+  this.bottomTabChanged = function() {
+    var index;
+    if (stores.shell.quiet) return;
+    index = controls.getSelectedIndex("console-tabs");
+    stores.shell.bottomTab = index === 1 ? "search" : "console";
+    stores.shell.consoleOpen = true;
+    self.applyConsole();
+  };
+
+  this.showConsoleTab = function() {
+    stores.shell.bottomTab = "console";
+    stores.shell.consoleOpen = true;
+    self.applyConsole();
+  };
+
+  this.showSearchTab = function() {
+    stores.shell.bottomTab = "search";
+    stores.shell.consoleOpen = true;
+    self.applyConsole();
+  };
+
+  this.toggleConsole = function() {
+    stores.shell.consoleOpen = !stores.shell.consoleOpen;
+    self.applyConsole();
+    controls.setStatus(stores.shell.consoleOpen ? "Showing the console." : "Hiding the console.");
+  };
+
+  this.beginConsole = function(heading) {
+    stores.shell.consoleStreamed = false;
+    stores.shell.consoleOpen = true;
+    stores.shell.bottomTab = "console";
+    self.applyConsole();
+    self.showConsole(heading + "\n");
+  };
+
+  this.noteConsole = function(text) {
+    var chunk = text == null ? "" : String(text);
+    if (!chunk) return;
+    stores.shell.consoleStreamed = true;
+    self.showConsole(stores.shell.consoleText + chunk);
+  };
+
+  this.finishConsole = function(output) {
+    var extra = output == null ? "" : String(output);
+    if (stores.shell.consoleStreamed || !extra) return;
+    if (stores.shell.consoleText && stores.shell.consoleText.charAt(stores.shell.consoleText.length - 1) !== "\n" &&
+        extra.charAt(0) !== "\n") {
+      extra = "\n" + extra;
+    }
+    if (extra.charAt(extra.length - 1) !== "\n") extra = extra + "\n";
+    self.showConsole(stores.shell.consoleText + extra);
+  };
+
+  this.consoleProblem = function(error) {
+    var text = error && error.message ? error.message : String(error);
+    var newline = text.indexOf("\n");
+    var first = newline >= 0 ? text.substring(0, newline) : text;
+    var block;
+    if (stores.shell.consoleStreamed) {
+      if (first) self.showConsole(stores.shell.consoleText + first + "\n");
+    } else if (text) {
+      block = text;
+      if (stores.shell.consoleText && stores.shell.consoleText.charAt(stores.shell.consoleText.length - 1) !== "\n") {
+        block = "\n" + block;
+      }
+      if (block.charAt(block.length - 1) !== "\n") block = block + "\n";
+      self.showConsole(stores.shell.consoleText + block);
+    }
+    services.uiShell.problem(error);
+  };
+
+  this.refuseConsole = function(text) {
+    self.beginConsole(text);
+    services.uiShell.message(text);
+  };
+}
